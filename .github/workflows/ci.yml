@@ -1,0 +1,72 @@
+# CI: her PR'da ve main'e her push'ta backend ve frontend'i derler ve test eder.
+# Dayanak: Fowler, Continuous Integration — her değişiklik otomatik doğrulanır, kırık build hemen görünür.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]   # main'e açılan her PR'da çalışır
+  push:
+    branches: [main]   # merge sonrası main'in kendisi de doğrulanır
+
+# En az yetki: iş akışı repoyu yalnızca okuyabilir, hiçbir şey yazamaz
+permissions:
+  contents: read
+
+# Aynı PR'a yeni commit gelirse eski çalışma iptal edilir (dakika kotası boşa gitmez).
+# main'deki çalışmalar iptal edilmez: main'in her hâli doğrulanmış olmalı.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    name: backend               # ruleset'te zorunlu kontrol olarak bu adı seçeceğiz
+    runs-on: ubuntu-latest      # Docker hazır kurulu gelir → Testcontainers ek ayarsız çalışır
+    timeout-minutes: 20         # takılan iş sonsuza kadar çalışmaz
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false   # erişim token'ı makinedeki git ayarlarında bırakılmaz (güvenlik)
+
+      - name: JDK 21 kur
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin  # açık kaynak, yaygın kullanılan OpenJDK dağıtımı
+          java-version: '21'
+          cache: maven           # ~/.m2 önbelleği: sonraki çalışmalar hızlanır
+
+      - name: Derle ve test et
+        run: ./mvnw -B -ntp verify   # -B: etkileşimsiz mod, -ntp: indirme ilerlemesini loga basma
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend   # bütün run adımları frontend/ içinde çalışır
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Node 24 kur
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json   # kilit dosyası kökte değil, frontend/ içinde
+
+      - name: Bağımlılıkları kur
+        run: npm ci        # package-lock.json'a birebir uyar, uyuşmazlıkta hata verir
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test      # vitest run: tek sefer çalışır ve biter
+
+      - name: Derle
+        run: npm run build # TypeScript tip kontrolü + üretim derlemesi
