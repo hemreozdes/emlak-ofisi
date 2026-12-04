@@ -7,6 +7,6 @@ import App from './App'
 describe('App', () => {
   it('S0-1: kök bileşen hatasız render edilir', () => {
     const { container } = render(<App />)
-    expect(container).toBeEmptyDOMElement() // ekrana en az bir öğe çizildi
+    expect(container).not.toBeEmptyDOMElement() // ekrana en az bir öğe çizildi
   })
 })
