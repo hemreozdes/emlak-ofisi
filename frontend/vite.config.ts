@@ -2,10 +2,14 @@
 // Üstteki satır: TypeScript'e defineConfig içindeki "test" alanını tanıtır (Vitest tiplerini yükler)
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 // Vite yapılandırması: geliştirme sunucusu, derleme ve testler aynı dosyadan beslenir
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    tailwindcss(), // Tailwind 4: ayrı yapılandırma dosyası gerekmez; kullanılan sınıfları kaynak koddan tarar
+  ],
   // Geliştirme sunucusu (npm run dev, port 5173) API isteklerini Spring Boot'a (8080) iletir.
   // Tarayıcı her şeyi tek adresten (5173) alır: üretimdeki "aynı origin" düzeninin aynısı, CORS gerekmez.
   server: {
