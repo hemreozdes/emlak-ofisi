@@ -12,7 +12,7 @@ class TestcontainersConfiguration {
 	@Bean
 	@ServiceConnection
 	PostgreSQLContainer postgresContainer() {
-		return new PostgreSQLContainer(DockerImageName.parse("postgres:16-alpine") );// üretimle aynı major sürüm (16); "latest" zamanla sessizce değişir
+		return new PostgreSQLContainer(DockerImageName.parse("postgres:18-alpine") );// üretimle aynı major sürüm (16); "latest" zamanla sessizce değişir
 	}
 
 }

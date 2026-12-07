@@ -6,7 +6,7 @@ aksiyon ve karar takibi, müşteri/portföy tarihçe notları, yönetici için c
 > **Durum:** Sprint 0 — proje iskeleti kuruluyor.
 
 ## Teknoloji
-- **Backend:** Java 21, Spring Boot 4.2, Spring Security, Spring Data JPA, Flyway, PostgreSQL 16
+- **Backend:** Java 21, Spring Boot 4.2, Spring Security, Spring Data JPA, Flyway, PostgreSQL 18
 - **Frontend:** React, Vite, TypeScript, Tailwind (Sprint 0'da eklenecek)
 - **Test:** JUnit 6, Testcontainers, ArchUnit, Vitest
 

@@ -30,11 +30,11 @@ class DatabaseConfigurationTest {
     private ApplicationContext context;
 
     @Test
-    @DisplayName("S0-8 K1: testler üretimle aynı PostgreSQL major sürümünde (16) koşar")
-    void S0_8_postgresqlSurumu16() {
-        // server_version_num: 160011 gibi bir sayı döner (16.11); ilk iki hane major sürümdür
+    @DisplayName("S0-8 K1: testler yerel geliştirme ve üretimle aynı PostgreSQL major sürümünde (18) koşar")
+    void S0_8_postgresqlSurumu18() {
+        // server_version_num: 180006 gibi bir sayı döner (18.6); ilk iki hane major sürümdür
         String versionNum = jdbcTemplate.queryForObject("SHOW server_version_num", String.class);
-        assertThat(versionNum).startsWith("16");
+        assertThat(versionNum).startsWith("18");
     }
 
     @Test
