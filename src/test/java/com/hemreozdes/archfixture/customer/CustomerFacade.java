@@ -3,6 +3,7 @@ package com.hemreozdes.archfixture.customer;
 import com.hemreozdes.archfixture.followup.FollowupService;
 import org.springframework.data.repository.Repository;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * ÖZ-TEST FIXTURE'I: Bu dosyadaki sınıflar mimari kuralları BİLEREK ihlal eder.
@@ -31,4 +32,10 @@ class LowercaseUser {
     String normalize(String value) {
         return value.toLowerCase();
     }
+}
+
+/** R9 olumlu kontrol: /api altında eşlenmiş controller ihlal SAYILMAMALI. */
+@RestController
+@RequestMapping("/api/customers")
+class CompliantController {
 }

@@ -30,6 +30,10 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
+import org.springframework.web.bind.annotation.RequestMapping;
+import java.util.Arrays;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
 /**
  * Mimari kuralların tek kaynağı (R1–R8).
  * Kök pakete göre parametrelidir: Aynı kurallar hem üretim koduna hem de bilerek kural ihlal eden
@@ -141,6 +145,17 @@ final class ArchitectureRules {
         return GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION
                 .as("R8: yalnızca constructor enjeksiyonu kullanılır");
     }
+    /**
+     * R9: Veri dönen her REST controller sınıf seviyesinde /api altında eşlenir.
+     * SecurityConfig "GET /**" isteklerini arayüz için açıyor; bu kural olmasaydı /api dışına yazılan
+     * bir controller KORUMASIZ kalır ve veri sızardı (D-19).
+     */
+    ArchRule r9RestControllersUnderApi() {
+        return classes().that().areAnnotatedWith(RestController.class)
+                .should(beMappedUnderApi())
+                .allowEmptyShould(true)
+                .as("R9: REST controller'lar /api altında eşlenir");
+    }
 
     // ---------------------------------------------------------------- yardımcılar
 
@@ -173,6 +188,25 @@ final class ArchitectureRules {
                                 field.getFullName() + " başka modüldeki " + target.getName()
                                         + " türüne JPA ilişkisi kuruyor; yalnızca ID saklayın"));
                     }
+                }
+            }
+        };
+    }
+    /** R9'un koşulu: Sınıfta @RequestMapping var ve bütün yolları /api ile başlıyor. */
+    private static ArchCondition<JavaClass> beMappedUnderApi() {
+        return new ArchCondition<>("sınıf seviyesinde /api ile başlayan @RequestMapping taşımak") {
+            @Override
+            public void check(JavaClass javaClass, ConditionEvents events) {
+                boolean underApi = javaClass.tryGetAnnotationOfType(RequestMapping.class)
+                        // value ve path aynı anlamdadır; hangisi yazılmışsa o okunur
+                        .map(mapping -> mapping.value().length > 0 ? mapping.value() : mapping.path())
+                        .filter(paths -> paths.length > 0)
+                        .map(paths -> Arrays.stream(paths)
+                                .allMatch(path -> path.equals("/api") || path.startsWith("/api/")))
+                        .orElse(false); // @RequestMapping hiç yoksa ihlal
+                if (!underApi) {
+                    events.add(SimpleConditionEvent.violated(javaClass, javaClass.getName()
+                            + " sınıf seviyesinde /api altında @RequestMapping taşımıyor; uç korumasız kalabilir"));
                 }
             }
         };

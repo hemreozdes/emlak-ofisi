@@ -119,6 +119,52 @@
 
 	<build>
 		<plugins>
+			<!-- 1) React arayüzünü derler: Node'u indirir, npm ci ve npm run build çalıştırır (generate-resources aşaması) -->
+			<plugin>
+				<groupId>com.github.eirslett</groupId>
+				<artifactId>frontend-maven-plugin</artifactId>
+				<version>2.0.2</version> <!-- Maven Central'daki güncel sürüm; daha yenisi varsa onu yaz -->
+				<configuration>
+					<workingDirectory>frontend</workingDirectory>                   <!-- package.json burada -->
+					<installDirectory>${project.build.directory}</installDirectory> <!-- Node target/node'a kurulur; mvn clean ile silinir, .gitignore değişmez -->
+					<nodeVersion>v24.21.0</nodeVersion>                             <!-- yereldeki Node ile birebir aynı sürüm: "bende çalışıyordu" riskine karşı -->
+				</configuration>
+				<executions>
+					<execution>
+						<id>node-kur</id>
+						<goals><goal>install-node-and-npm</goal></goals>
+					</execution>
+					<execution>
+						<id>npm-ci</id>
+						<goals><goal>npm</goal></goals>
+						<configuration><arguments>ci</arguments></configuration>        <!-- package-lock.json'a birebir uyar -->
+					</execution>
+					<execution>
+						<id>npm-build</id>
+						<goals><goal>npm</goal></goals>
+						<configuration><arguments>run build</arguments></configuration> <!-- tip kontrolü + frontend/dist üretir -->
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- 2) frontend/dist içeriğini JAR'ın static/ klasörüne kopyalar (process-resources: derlemeden SONRA çalışır) -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId> <!-- sürümü Spring Boot yönetir -->
+				<executions>
+					<execution>
+						<id>arayuzu-kopyala</id>
+						<phase>process-resources</phase>
+						<goals><goal>copy-resources</goal></goals>
+						<configuration>
+							<outputDirectory>${project.build.outputDirectory}/static</outputDirectory> <!-- Spring Boot statik dosyaları buradan servis eder -->
+							<resources>
+								<resource><directory>${project.basedir}/frontend/dist</directory></resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
