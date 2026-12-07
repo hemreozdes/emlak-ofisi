@@ -1,3 +1,13 @@
 spring:
   application:
     name: emlak_ofisi
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health        # dışarıya yalnızca sağlık ucu açılır (varsayılanı açıkça yazıyoruz: bilinçli)
+  endpoint:
+    health:
+      show-details: never      # veritabanı türü, disk durumu gibi iç ayrıntılar asla gösterilmez
+      show-components: never   # alt bileşen listesi (db, diskSpace) de gösterilmez; yanıt yalnızca {"status":"UP"}
