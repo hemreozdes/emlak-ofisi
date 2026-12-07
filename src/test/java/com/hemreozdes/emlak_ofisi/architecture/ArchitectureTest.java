@@ -79,4 +79,10 @@ class ArchitectureTest {
     void S0_4_R8_alanEnjeksiyonuYok() {
         RULES.r8NoFieldInjection().check(PRODUCTION_CLASSES);
     }
+
+    @Test
+    @DisplayName("S0-6 R9: REST controller'lar /api altında eşlenir")
+    void S0_6_R9_restControllerlarApiAltinda() {
+        RULES.r9RestControllersUnderApi().check(PRODUCTION_CLASSES);
+    }
 }

@@ -87,4 +87,11 @@ class ArchitectureRulesSelfTest {
     void S0_4_R8_alanEnjeksiyonunuYakalar() {
         assertViolation(RULES.r8NoFieldInjection(), "followup.FieldInjected");
     }
+
+    @Test
+    @DisplayName("S0-6 R9 öz-test: /api dışındaki controller'ı yakalar, uyanı yakalamaz")
+    void S0_6_R9_apiDisiControlleriYakalarUyaniYakalamaz() {
+        String message = assertViolation(RULES.r9RestControllersUnderApi(), "customer.CustomerController");
+        assertThat(message).doesNotContain("CompliantController"); // kural "her controller'ı reddeden" bir kural değil
+    }
 }
