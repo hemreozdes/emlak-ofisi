@@ -1,6 +1,24 @@
 spring:
   application:
     name: emlak_ofisi
+  config:
+    # Yerelde proje kökündeki .env dosyasını AÇIKÇA oku (KEY=VALUE biçimi properties olarak okunur).
+    # "optional:" → dosya yoksa (CI, sunucu) hata vermez; değerler gerçek ortam değişkenlerinden gelir.
+    import: optional:file:.env[.properties]
+  datasource:
+    # Varsayılan değer YOK: değişken eksikse uygulama açılışta durur, yanlış veritabanına sessizce bağlanmaz.
+    # Testlerde bu değerleri Testcontainers (@ServiceConnection) kendi container'ının bilgisiyle geçersiz kılar.
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false        # bağlantı istek boyunca tutulmaz; gizli lazy-loading sorguları engellenir
+    hibernate:
+      ddl-auto: validate       # şemayı yalnızca Flyway değiştirir; Hibernate yalnızca entity'lerle uyuşup uyuşmadığını kontrol eder
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC       # kısıt 9: JVM İstanbul saatinde çalışsa bile zaman damgaları UTC yazılır/okunur
 
 management:
   endpoints:
@@ -10,4 +28,4 @@ management:
   endpoint:
     health:
       show-details: never      # veritabanı türü, disk durumu gibi iç ayrıntılar asla gösterilmez
-      show-components: never   # alt bileşen listesi (db, diskSpace) de gösterilmez; yanıt yalnızca {"status":"UP"}
+      show-components: never   # alt bileşen listesi de gösterilmez; yanıt yalnızca {"status":"UP"}
