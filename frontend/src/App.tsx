@@ -1,3 +1,4 @@
+import { HealthStatus } from './features/health/HealthStatus'
 /**
  * Uygulama düzeni: üstte başlık çubuğu, ortada sayfa içeriği.
  * Sprint 1'de sayfa yönlendirmesi (router) ve giriş kontrolü bu düzenin içine eklenecek.
@@ -11,7 +12,7 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">
-        {/* S0-7 Adım 3: HealthStatus bileşeni buraya gelecek */}
+        <HealthStatus />
       </main>
     </div>
   )
