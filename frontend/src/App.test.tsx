@@ -1,12 +1,21 @@
-import { describe, expect, it } from 'vitest'
-import { render } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
 import App from './App'
 
-// S0-1 duman testi (smoke test): test altyapısının uçtan uca çalıştığını kanıtlar.
-// Şablon bileşenin metnine bağlı değil; App, S0-7'de değişince bu test bozulmaz.
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
 describe('App', () => {
-  it('S0-1: kök bileşen hatasız render edilir', () => {
-    const { container } = render(<App />)
-    expect(container).not.toBeEmptyDOMElement() // ekrana en az bir öğe çizildi
+  it('S0-7: düzen başlığı ve sağlık kartını gösterir (gerçek fetchHealth bağlantısıyla)', async () => {
+    // App, HealthStatus'u varsayılan (gerçek) fetchHealth ile kullanır; yalnızca ağ katmanı taklit edilir
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response('{"status":"UP"}', { status: 200, headers: { 'Content-Type': 'application/json' } }),
+    ))
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'Emlak Ofisi' })).toBeInTheDocument()
+    expect(await screen.findByText('Sistem çalışıyor')).toBeInTheDocument()
   })
 })
