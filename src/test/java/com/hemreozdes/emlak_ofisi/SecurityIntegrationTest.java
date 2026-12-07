@@ -106,9 +106,9 @@ class SecurityIntegrationTest {
     @Test
     @DisplayName("S0-5 K5: statik dosya yolları kimlik doğrulama istemez")
     void S0_5_statikYollar_401Donmez() throws Exception {
-        // Arayüz henüz derlenip eklenmedi (S0-6): dosya yok → 404. Önemli olan 401 OLMAMASI
+        // S0-6'dan itibaren arayüz JAR'a derleniyor: dosya var ve kimlik doğrulamasız 200 döner
         mockMvc.perform(get("/index.html"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk());
     }
 
     @Test
