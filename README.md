@@ -39,6 +39,12 @@ React arayüzü derlenip aynı JAR'ın içinden servis edilir (aynı origin).
 2. Ortam değişkenleri: `.env.example` dosyasını `.env` olarak kopyalayın ve şifreyi yazın.
    Değerleri tırnak içine **almayın**; `.env` repoya girmez.
 
+3. Ortam kontrolü (her çalışma oturumunun başında):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\check-env.ps1
+   ```
+   Her satır `[OK]` olmalı; `[HATA]` varsa çıkış kodu 1 olur. `-ExecutionPolicy Bypass` yalnızca bu komut için geçerlidir.
+
 ## Çalıştırma
 ```powershell
 .\mvnw.cmd spring-boot:run          # arayüzü derler, uygulamayı http://localhost:8080 adresinde açar
