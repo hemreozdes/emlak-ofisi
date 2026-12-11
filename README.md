@@ -38,6 +38,7 @@ React arayüzü derlenip aynı JAR'ın içinden servis edilir (aynı origin).
    ```
 2. Ortam değişkenleri: `.env.example` dosyasını `.env` olarak kopyalayın ve şifreyi yazın.
    Değerleri tırnak içine **almayın**; `.env` repoya girmez.
+   İlk açılışta yerel veritabanında yönetici yoksa `ADMIN_*` değişkenleri de doldurulmalıdır; yönetici oluştuktan sonra `ADMIN_PASSWORD` silinebilir.
 
 3. Ortam kontrolü (her çalışma oturumunun başında):
    ```powershell
