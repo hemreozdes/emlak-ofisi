@@ -40,8 +40,11 @@ class SecurityConfig {
                         .contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY)))
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(authenticationEntryPoint)  // 401 → ProblemDetail
-                        .accessDeniedHandler(accessDeniedHandler));          // 403 → ProblemDetail
-        // CSRF varsayılan olarak AÇIK kalır; SPA ile token akışı Sprint 1'de oturumla birlikte tasarlanacak (backlog)
+                        .accessDeniedHandler(accessDeniedHandler))           // 403 → ProblemDetail
+                // CSRF (SPA kalıbı): token XSRF-TOKEN cookie'sinde, istemci X-XSRF-TOKEN başlığıyla geri gönderir.
+                // Cookie JS tarafından okunabilir (bilinçli): token kimlik bilgisi değildir; SESSION cookie'si HttpOnly kalır.
+                // Spring girişte ve çıkışta token'ı yeniler (oturum sabitleme ile aynı mantık).
+                .csrf(csrf -> csrf.spa());
         return http.build();
     }
 }

@@ -11,7 +11,8 @@ import org.springframework.http.HttpStatus;
 enum SecurityErrorCode implements ErrorCode {
 
     AUTH_UNAUTHENTICATED(HttpStatus.UNAUTHORIZED), // kimlik yok veya geçersiz → 401
-    AUTH_ACCESS_DENIED(HttpStatus.FORBIDDEN);      // kimlik var, yetki yok → 403
+    AUTH_ACCESS_DENIED(HttpStatus.FORBIDDEN),      // kimlik var, yetki yok → 403
+    AUTH_CSRF_INVALID(HttpStatus.FORBIDDEN);       // CSRF token'ı eksik veya eşleşmiyor → 403 (yetkiden ayrı)
 
     private final HttpStatus status;
 
