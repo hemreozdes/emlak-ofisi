@@ -19,6 +19,10 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC       # kısıt 9: JVM İstanbul saatinde çalışsa bile zaman damgaları UTC yazılır/okunur
+  session:
+    timeout: 2h                  # 2 saat işlem yapılmazsa oturum sona erer (onaylanan karar)
+    jdbc:
+      initialize-schema: never   # şemayı Spring Session değil Flyway (V3) oluşturur
 
 management:
   endpoints:
@@ -29,3 +33,11 @@ management:
     health:
       show-details: never      # veritabanı türü, disk durumu gibi iç ayrıntılar asla gösterilmez
       show-components: never   # alt bileşen listesi de gösterilmez; yanıt yalnızca {"status":"UP"}
+
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true          # JavaScript oturum cookie'sini okuyamaz (XSS ile çalınamaz)
+        secure: true             # yalnızca HTTPS'te gönderilir; tarayıcılar http://localhost'u güvenli saydığı için yerelde de çalışır
+        same-site: lax           # başka sitelerden gelen POST isteklerinde gönderilmez
