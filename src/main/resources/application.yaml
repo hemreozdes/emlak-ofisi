@@ -33,11 +33,3 @@ management:
     health:
       show-details: never      # veritabanı türü, disk durumu gibi iç ayrıntılar asla gösterilmez
       show-components: never   # alt bileşen listesi de gösterilmez; yanıt yalnızca {"status":"UP"}
-
-server:
-  servlet:
-    session:
-      cookie:
-        http-only: true          # JavaScript oturum cookie'sini okuyamaz (XSS ile çalınamaz)
-        secure: true             # yalnızca HTTPS'te gönderilir; tarayıcılar http://localhost'u güvenli saydığı için yerelde de çalışır
-        same-site: lax           # başka sitelerden gelen POST isteklerinde gönderilmez

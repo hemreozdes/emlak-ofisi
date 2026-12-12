@@ -16,8 +16,7 @@ import java.util.Map;
  * olarak üst seviyede çıkar; MVC katmanının ürettiği biçimle birebir aynı olur.
  */
 @Component
-class ProblemResponseWriter {
-
+public class ProblemResponseWriter { // public: modüllerin güvenlik handler'ları da aynı biçimi yazar (identity → common)
     private final JsonMapper jsonMapper; // Spring Boot'un yapılandırdığı Jackson 3 örneği
 
     ProblemResponseWriter(JsonMapper jsonMapper) { // R8: constructor enjeksiyonu
@@ -25,8 +24,7 @@ class ProblemResponseWriter {
     }
 
     /** Durum kodunu, içerik türünü ve gövdeyi yazar. */
-    void write(HttpServletResponse response, ProblemDetail problem) throws IOException {
-        response.setStatus(problem.getStatus());
+    public void write(HttpServletResponse response, ProblemDetail problem) throws IOException {        response.setStatus(problem.getStatus());
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         jsonMapper.writeValue(response.getOutputStream(), toFlatBody(problem));
     }
