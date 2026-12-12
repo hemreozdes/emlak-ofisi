@@ -9,13 +9,14 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -114,9 +115,10 @@ class SecurityIntegrationTest {
     @Test
     @DisplayName("S0-5 K6: Spring'in ürettiği varsayılan kullanıcı yok (açılışta şifre loglanmaz)")
     void S0_5_varsayilanKullaniciYok() {
-        // Spring Boot kendi kullanıcı deposunu kursaydı içinde "user" adlı kullanıcı ve loglanmış şifresi olurdu
-        assertThat(userDetailsService).isInstanceOf(InMemoryUserDetailsManager.class);
-        assertThat(((InMemoryUserDetailsManager) userDetailsService).userExists("user")).isFalse();
+        // Spring kendi deposunu kursaydı "user" adlı kullanıcı ve loglanmış şifresi olurdu.
+        // S1-4'ten itibaren depo identity'nin hesap tablosu: "user" adlı hesap yok.
+        assertThatThrownBy(() -> userDetailsService.loadUserByUsername("user"))
+                .isInstanceOf(UsernameNotFoundException.class);
     }
 
     @Test
