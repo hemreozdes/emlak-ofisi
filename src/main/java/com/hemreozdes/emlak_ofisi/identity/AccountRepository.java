@@ -12,4 +12,7 @@ interface AccountRepository extends JpaRepository<Account, Long> {
 
     /** Kullanıcı adı alınmış mı? Çağıran, adı Account.normalizeUsername ile normalize etmiş olmalı. */
     boolean existsByUsername(String username);
+
+    /** Girişte hesap araması. Çağıran, adı Account.normalizeUsername ile normalize etmiş olmalı. */
+    java.util.Optional<Account> findByUsername(String username);
 }

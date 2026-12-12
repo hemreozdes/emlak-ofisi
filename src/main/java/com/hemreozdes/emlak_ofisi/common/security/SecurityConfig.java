@@ -5,8 +5,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
@@ -45,14 +43,5 @@ class SecurityConfig {
                         .accessDeniedHandler(accessDeniedHandler));          // 403 → ProblemDetail
         // CSRF varsayılan olarak AÇIK kalır; SPA ile token akışı Sprint 1'de oturumla birlikte tasarlanacak (backlog)
         return http.build();
-    }
-
-    /**
-     * Boş kullanıcı deposu. Bu bean olmasaydı Spring Boot açılışta rastgele bir şifre üretip LOGA YAZARDI
-     * ("şifre asla loglanmaz" kuralı ihlali). Sprint 1'de gerçek kullanıcı deposuyla değiştirilecek.
-     */
-    @Bean
-    UserDetailsService userDetailsService() {
-        return new InMemoryUserDetailsManager(); // içinde hiç kullanıcı yok: kimse giriş yapamaz
     }
 }
