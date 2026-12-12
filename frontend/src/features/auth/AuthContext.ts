@@ -6,7 +6,8 @@ import { createContext, useContext } from 'react'
 import type { CurrentUser } from '../../api/auth'
 
 /** Anonim olmanın nedeni; giriş ekranı uygun mesajı seçer. undefined = normal (hiç giriş yapılmamış/çıkış yapılmış). */
-export type AnonymousReason = 'expired' | 'disabled' | 'unavailable'
+/** signedOut: kullanıcı kendisi çıktı; giriş sonrası "kaldığı sayfaya" DÖNÜLMEZ (ortak bilgisayarda başkası girebilir). */
+export type AnonymousReason = 'expired' | 'disabled' | 'unavailable' | 'signedOut'
 
 /** Ayırt edici birleşim: "giriş yapmış ama kullanıcı yok" gibi geçersiz bir durum tanımlanamaz. */
 export type AuthState =

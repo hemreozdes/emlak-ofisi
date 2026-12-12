@@ -56,7 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async (): Promise<void> => {
     await logout() // hata → durum değişmez, çağıran "çıkış yapılamadı" gösterir
-    setState({ status: 'anonymous' })
+    setState({ status: 'anonymous', reason: 'signedOut' })
   }, [])
 
   const value = useMemo(() => ({ state, signIn, signOut }), [state, signIn, signOut])

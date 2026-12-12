@@ -10,10 +10,12 @@ import { useAuth, type AnonymousReason } from './AuthContext'
 import { returnPathFrom } from './returnPath'
 
 /** Anonim nedenine göre bilgilendirme (hiç giriş yapılmamışsa mesaj yok). */
-const REASON_MESSAGES: Record<AnonymousReason, string> = {
+/** null: mesaj gösterilmez (kullanıcı kendisi çıktı, uyarılacak bir durum yok). */
+const REASON_MESSAGES: Record<AnonymousReason, string | null> = {
   expired: 'Oturumunuz sona erdi. Lütfen tekrar giriş yapın.',
   disabled: 'Hesabınız pasif. Yöneticinizle görüşün.',
   unavailable: 'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  signedOut: null,
 }
 
 export function LoginPage() {

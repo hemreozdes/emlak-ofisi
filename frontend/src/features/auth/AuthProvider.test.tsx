@@ -145,7 +145,7 @@ describe('AuthProvider', () => {
     expect(text('reason')).toBe('')
   })
 
-  it('S1-5 K5: signOut başarılı → anonymous (neden yok)', async () => {
+  it('S1-5 K5: signOut başarılı → anonymous(signedOut)', async () => {
     vi.mocked(fetchCurrentUser).mockResolvedValue(USER)
     vi.mocked(logout).mockResolvedValue(undefined)
     renderWithProvider()
@@ -154,7 +154,7 @@ describe('AuthProvider', () => {
     await userEvent.click(screen.getByRole('button', { name: 'cikis' }))
 
     await waitForStatus('anonymous')
-    expect(text('reason')).toBe('')
+    expect(text('reason')).toBe('signedOut')
   })
 
   it('S1-5 K5: signOut başarısız → authenticated KALIR, hata iletilir (kullanıcı "çıktım" sanmaz)', async () => {

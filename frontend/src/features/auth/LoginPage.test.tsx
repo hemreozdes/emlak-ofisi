@@ -98,4 +98,10 @@ describe('LoginPage', () => {
 
     expect(screen.getByText('Ana sayfa')).toBeInTheDocument()
   })
+
+  it('kendi isteğiyle çıkan kullanıcıya uyarı gösterilmez', () => {
+    renderLogin({ status: 'anonymous', reason: 'signedOut' })
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
 })
